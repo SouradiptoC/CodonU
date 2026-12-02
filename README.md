@@ -1,4 +1,4 @@
-[//]: # (# CodonU)
+[//]: # "# CodonU"
 
 ![CodonU](https://github.com/SouradiptoC/CodonU/blob/master/images/CODON_U_Background.png)
 
@@ -28,25 +28,25 @@ Now you can analyze tRNA adaptation index
 Various functionalities can be found below. For gene/genome analysis, this package can:
 
 - For Nucleotide sequences
-    - Calculate RSCU
-    - Calculate CAI
-    - Calculate CBI
-    - Calculate ENc
-    - Calculate tAI
+  - Calculate RSCU
+  - Calculate CAI
+  - Calculate CBI
+  - Calculate ENc
+  - Calculate tAI
 - For Protein sequences
-    - Calculate Aromaticity
-    - Calculate gravy
+  - Calculate Aromaticity
+  - Calculate gravy
 
 One can also calculate the multivariate analysis, popularly known as correspondence analysis (COA) for the codons
 easily.
 Supported calculations are:
 
 - For Nucleotide sequences
-    - COA using codon frequency for codons and genes
-    - COA using codon RSCU values for codons and genes
+  - COA using codon frequency for codons and genes
+  - COA using codon RSCU values for codons and genes
 - For Protein sequences
-    - COA using amino acid frequency with scale set to gravy score
-    - COA using amino acid frequency with scale set to aromaticity score
+  - COA using amino acid frequency with scale set to gravy score
+  - COA using amino acid frequency with scale set to aromaticity score
 
 Phylogenetic analysis and tree building now can be done.
 
@@ -85,8 +85,15 @@ Examples of other plots can be found in the [images](https://github.com/Souradip
 
 # Future Plans
 
-None. If you would like to recommend one, please mail
-at [sourochaudhuri@gmail.com](mailto:sourochaudhuri@gmail.com)
+1. Add logging service
+1. Update for new version of Python
+1. Add multiple input file support
+1. Add batched multi processing
+1. Add progressbar for better UX
+1. Add CLI support
+1. Add test suite
+<!-- None. If you would like to recommend one, please mail
+at [sourochaudhuri@gmail.com](mailto:sourochaudhuri@gmail.com) -->
 
 # Citation
 
@@ -94,8 +101,8 @@ Please cite the article as
 
     @ARTICLE{10330762,
         author={Choudhuri, Souradipto and Sau, Keya},
-        journal={IEEE/ACM Transactions on Computational Biology and Bioinformatics}, 
-        title={CodonU: A Python Package for Codon Usage Analysis}, 
+        journal={IEEE/ACM Transactions on Computational Biology and Bioinformatics},
+        title={CodonU: A Python Package for Codon Usage Analysis},
         year={2024},
         volume={21},
         number={1},
@@ -103,7 +110,6 @@ Please cite the article as
         keywords={Amino acids;Indexes;Bioinformatics;Software;Web servers;Proteins;Phylogeny;Codon bias;codon usage;codon usage analysis;CodonW;correspondence analysis;phylogenetic analysis;tRNA analysis},
         doi={10.1109/TCBB.2023.3335823}
     }
-
 
 Please cite the software as
 
@@ -120,28 +126,28 @@ Please cite the software as
 
 # Reference
 
-* J. L. Bennetzen and B. D. Hall, “Codon selection in yeast.,” Journal of Biological Chemistry, vol. 257, no. 6, pp.
+- J. L. Bennetzen and B. D. Hall, “Codon selection in yeast.,” Journal of Biological Chemistry, vol. 257, no. 6, pp.
   3026–3031, Mar. 1982,
-  doi: [10.1016/s0021-9258(19)81068-210.1016/s0021-9258(19)81068-2](https://doi.org/10.1016/S0021-9258(19)81068-2).
-* F. Wright, “The ‘effective number of codons’ used in a gene,” Gene, vol. 87, no. 1, pp. 23–29, Mar. 1990,
-  doi: [10.1016/0378-1119(90)90491-9](https://doi.org/10.1016/0378-1119(90)90491-9).
-* A. Fuglsang, “The ‘effective number of codons’ revisited,” Biochemical and Biophysical Research Communications, vol.
+  doi: [10.1016/s0021-9258(19)81068-210.1016/s0021-9258(19)81068-2](<https://doi.org/10.1016/S0021-9258(19)81068-2>).
+- F. Wright, “The ‘effective number of codons’ used in a gene,” Gene, vol. 87, no. 1, pp. 23–29, Mar. 1990,
+  doi: [10.1016/0378-1119(90)90491-9](<https://doi.org/10.1016/0378-1119(90)90491-9>).
+- A. Fuglsang, “The ‘effective number of codons’ revisited,” Biochemical and Biophysical Research Communications, vol.
   317, no. 3, pp. 957–964, May 2004, doi: [10.1016/j.bbrc.2004.03.138](https://doi.org/10.1016/j.bbrc.2004.03.138).
-* P. M. Sharp and W.-H. Li, “The codon adaptation index-a measure of directional synonymous codon usage bias, and its
+- P. M. Sharp and W.-H. Li, “The codon adaptation index-a measure of directional synonymous codon usage bias, and its
   potential applications,” Nucleic Acids Research, vol. 15, no. 3, pp. 1281–1295, 1987,
   doi: [10.1093/nar/15.3.1281](https://doi.org/10.1093/nar/15.3.1281).
-* J. Kyte and R. F. Doolittle, “A simple method for displaying the hydropathic character of a protein,” Journal of
+- J. Kyte and R. F. Doolittle, “A simple method for displaying the hydropathic character of a protein,” Journal of
   Molecular Biology, vol. 157, no. 1, pp. 105–132, May 1982,
-  doi: [10.1016/0022-2836(82)90515-0](https://doi.org/10.1016/0022-2836(82)90515-0).
-* J. R. Lobry and C. Gautier, “Hydrophobicity, expressivity and aromaticity are the major trends of amino-acid usage in
+  doi: [10.1016/0022-2836(82)90515-0](<https://doi.org/10.1016/0022-2836(82)90515-0>).
+- J. R. Lobry and C. Gautier, “Hydrophobicity, expressivity and aromaticity are the major trends of amino-acid usage in
   999 Escherichia coli chromosome-encoded genes,” Nucleic Acids Research, vol. 22, no. 15, pp. 3174–3180, Aug. 1994,
   doi: [10.1093/nar/22.15.3174](https://doi.org/10.1093/nar/22.15.3174).
-* J. R. Lobry, Multivariate Analyses of Codon Usage Biases. ISTE Press - Elsevier, 2018.
+- J. R. Lobry, Multivariate Analyses of Codon Usage Biases. ISTE Press - Elsevier, 2018.
   doi: [10.1016/C2018-0-02165-9](https://doi.org/10.1016/C2018-0-02165-9).
-* F. Sievers and D. G. Higgins, “Clustal Omega for making accurate alignments of many protein sequences,” Protein
+- F. Sievers and D. G. Higgins, “Clustal Omega for making accurate alignments of many protein sequences,” Protein
   Science, vol. 27, no. 1, pp. 135–145, Jan. 2018, doi: [10.1002/pro.3290](https://doi.org/10.1002/pro.3290).
-* M. A. Larkin et al., “Clustal W and Clustal X version 2.0,” Bioinformatics, vol. 23, no. 21, pp. 2947–2948, Nov. 2007,
+- M. A. Larkin et al., “Clustal W and Clustal X version 2.0,” Bioinformatics, vol. 23, no. 21, pp. 2947–2948, Nov. 2007,
   doi: [10.1093/bioinformatics/btm404](https://doi.org/10.1093/bioinformatics/btm404).
-* Anwar et al., "gtAI: an improved species-specific tRNA adaptation index using the genetic algorithm", Frontiers in
+- Anwar et al., "gtAI: an improved species-specific tRNA adaptation index using the genetic algorithm", Frontiers in
   Molecular Biosciences, vol. 10, Jul. 2023,
   doi: [10.3389/fmolb.2023.1218518](https://doi.org/10.3389/fmolb.2023.1218518)
