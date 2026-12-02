@@ -1,6 +1,6 @@
 [//]: # "# CodonU"
 
-![CodonU](https://github.com/SouradiptoC/CodonU/blob/master/images/CODON_U_Background.png)
+![CodonU](https://github.com/SouradiptoC/CodonU/blob/main/images/CODON_U_Background.png)
 
 [![PyPI - License](https://img.shields.io/pypi/l/CodonU)](https://opensource.org/licenses/MIT)
 [![DOI](https://zenodo.org/badge/536583655.svg)](https://zenodo.org/badge/latestdoi/536583655)
@@ -8,7 +8,7 @@
 [![PyPI](https://img.shields.io/pypi/v/CodonU)](https://pypi.org/project/CodonU)
 [![PyPI - Format](https://img.shields.io/pypi/format/CodonU)](https://pypi.org/project/CodonU)
 [![Downloads](https://static.pepy.tech/personalized-badge/codonu?period=total&units=international_system&left_color=grey&right_color=blue&left_text=Downloads)](https://pepy.tech/project/codonu)
-[![CodeFactor](https://www.codefactor.io/repository/github/souradiptoc/codonu/badge/master)](https://www.codefactor.io/repository/github/souradiptoc/codonu/overview/master)
+[![CodeFactor](https://www.codefactor.io/repository/github/souradiptoc/codonu/badge/main)](https://www.codefactor.io/repository/github/souradiptoc/codonu/overview/main)
 [![Documentation Status](https://readthedocs.org/projects/codonu/badge/?version=latest)](https://codonu.readthedocs.io/en/latest/?badge=latest)
 
 # Introduction
@@ -51,7 +51,7 @@ Supported calculations are:
 Phylogenetic analysis and tree building now can be done.
 
 Detailed instructions on how to use the functions can be found in
-the [examples](https://github.com/SouradiptoC/CodonU/tree/master/Examples)
+the [examples](https://github.com/SouradiptoC/CodonU/tree/main/Examples)
 
 # Graphics!!
 
@@ -59,25 +59,25 @@ Also, can generate beautiful graphics for publication purposes or otherwise. Som
 
 ENc plot for human chromosome 2
 
-![ENc plot for human chromosome 2](https://github.com/SouradiptoC/CodonU/blob/master/images/ENc_plot_Human%20Cr%202.png)
+![ENc plot for human chromosome 2](https://github.com/SouradiptoC/CodonU/blob/main/images/ENc_plot_Human%20Cr%202.png)
 
 Neutrality plot for human chromosome 2
 
-![Neutrality plot for human chromosome 2](https://github.com/SouradiptoC/CodonU/blob/master/images/Neutrality_plot_Human%20Cr%202.png)
+![Neutrality plot for human chromosome 2](https://github.com/SouradiptoC/CodonU/blob/main/images/Neutrality_plot_Human%20Cr%202.png)
 
 COA of Codon frequency for codons
-![COA of Codon frequency for codons](https://github.com/SouradiptoC/CodonU/blob/master/images/CA_codon_freq_codon_Staphylococcus_aureus.png)
+![COA of Codon frequency for codons](https://github.com/SouradiptoC/CodonU/blob/main/images/CA_codon_freq_codon_Staphylococcus_aureus.png)
 
 COA of Codon frequency for genes
-![COA of Codon frequency for genes](https://github.com/SouradiptoC/CodonU/blob/master/images/CA_codon_freq_gene_Staphylococcus_aureus.png)
+![COA of Codon frequency for genes](https://github.com/SouradiptoC/CodonU/blob/main/images/CA_codon_freq_gene_Staphylococcus_aureus.png)
 
 Comparative analysis of codon COA
-![Comparative analysis of codon COA](https://github.com/SouradiptoC/CodonU/blob/master/images/gene_coa_compare.png)
+![Comparative analysis of codon COA](https://github.com/SouradiptoC/CodonU/blob/main/images/gene_coa_compare.png)
 
 COA of aa frequency for genes with scale set to GRAVY
-![COA of aa frequency for genes with scale set to GRAVY](https://github.com/SouradiptoC/CodonU/blob/master/images/CA_aa_freq_aa_Staphylococcus_aureus.png)
+![COA of aa frequency for genes with scale set to GRAVY](https://github.com/SouradiptoC/CodonU/blob/main/images/CA_aa_freq_aa_Staphylococcus_aureus.png)
 
-Examples of other plots can be found in the [images](https://github.com/SouradiptoC/CodonU/tree/master/images)
+Examples of other plots can be found in the [images](https://github.com/SouradiptoC/CodonU/tree/main/images)
 
 # Installation
 
