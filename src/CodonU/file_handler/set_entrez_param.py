@@ -1,5 +1,6 @@
-from .internal_comp import set_entrez_email, set_entrez_api_key
 from typing import Optional
+
+from ..file_handler.internal_comp import set_entrez_api_key, set_entrez_email
 
 
 def set_entrez_param(email: Optional[str] = None, api_key: Optional[str] = None) -> None:

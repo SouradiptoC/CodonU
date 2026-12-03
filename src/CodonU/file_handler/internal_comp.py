@@ -1,8 +1,15 @@
 import os
+import re
+from pathlib import Path
 from typing import Optional
+
 from Bio import Entrez
-from CodonU.cua_errors import FileNotEmptyError
-from CodonU.cua_warnings import EmailWarning, ApiWarning
+
+from ..config.codonu_logger import get_logger
+from ..cua_errors import FileNotEmptyError
+from ..cua_warnings import ApiWarning, EmailWarning
+
+logger = get_logger()
 
 
 def set_entrez_email(email: Optional[str]) -> None:
@@ -11,13 +18,26 @@ def set_entrez_email(email: Optional[str]) -> None:
 
     :param email: Email of user
     :raises EmailWarning: If no email is provided
+    :raises ValueError: If invalid email is provided
     """
-    if email:
-        print('Setting provided email to entrez.email')
+    try:
+        _EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+        cleaned_email = email.strip() if email else ""
+
+        if not cleaned_email:
+            _warning = EmailWarning()
+            logger.warning(_warning.msg)
+            return
+
+        if not bool(_EMAIL_PATTERN.match(cleaned_email)):
+            _msg = f"Invalid email provided: {cleaned_email}"
+            logger.error(_msg)
+            raise ValueError(_msg)
+        
+        logger.info('Setting provided email to entrez.email')
         Entrez.email = email
-    else:
-        warning = EmailWarning()
-        warning.warn()
+    except Exception:
+        pass
 
 
 def set_entrez_api_key(api_key: Optional[str]) -> None:
@@ -28,14 +48,14 @@ def set_entrez_api_key(api_key: Optional[str]) -> None:
     :raises ApiWarning: If no API key is provided
     """
     if api_key:
-        print('Setting provided API key to entrez.api_key')
+        logger.info('Setting provided API key to entrez.api_key')
         Entrez.api_key = api_key
     else:
-        warning = ApiWarning()
-        warning.warn()
+        _warning = ApiWarning()
+        logger.warning(_warning.msg)
 
 
-def is_file_empty(path: str) -> bool:
+def is_file_empty(_path: Path) -> bool:
     """
     Checks if an existing file is empty
 
@@ -43,24 +63,24 @@ def is_file_empty(path: str) -> bool:
     :return: True if empty else false
     :raises FileNotEmptyError: If the given file to write is not empty
     """
-    if os.stat(path).st_size == 0:
+    # if os.stat(path).st_size == 0:
+    if _path.stat().st_size == 0:
         return True
     else:
-        name = path.split('/')
-        dec = input(f"{name[-1]} already exists. Want to re-write (y/n): ")
+        dec = input(f"{_path.name} already exists. Want to re-write (y/n): ")
         if dec == 'y':
             return True
-        raise FileNotEmptyError(path)
+        raise FileNotEmptyError(_path)
 
 
-def is_file(path: str) -> bool:
+def is_file(_path: Path) -> bool:
     """
     Checks if file exists or not
 
     :param path: Path to the file
     :return: True if exists else False
     """
-    return os.path.isfile(path)
+    return _path.is_file()
 
 
 def is_file_writeable(path: str):

@@ -12,7 +12,7 @@ handlers:
     class: rich.logging.RichHandler
     level: INFO
     formatter: console
-    rich_tracebacks: true
+    rich_tracebacks: false
     show_time: true
     show_path: false
   rotating_file_handler:
