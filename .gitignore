@@ -42,6 +42,10 @@ coverage.xml
 .pytest_cache/
 cover/
 
+# local test
+_test/
+CodonU_Logs/
+
 # Sphinx documentation
 docs/_build/
 

@@ -1,0 +1,34 @@
+version: 1
+Author: SouradiptoC
+formatters:
+  console:
+    format: "%(message)s"
+    datefmt: "%Y-%m-%d %H:%M:%S"
+  file:
+    format: "%(asctime)s - %(module)s - %(funcName)s - %(levelname)s - %(message)s"
+    datefmt: "%Y-%m-%d %H:%M:%S"
+handlers:
+  console:
+    class: rich.logging.RichHandler
+    level: INFO
+    formatter: console
+    rich_tracebacks: true
+    show_time: true
+    show_path: false
+  rotating_file_handler:
+    class: logging.handlers.TimedRotatingFileHandler
+    level: INFO
+    formatter: file
+    filename: CodonU_Logs/CodonU_log
+    when: midnight
+    interval: 1
+    backupCount: 6
+    encoding: utf-8
+    delay: true
+loggers:
+  CodonU:
+    level: INFO
+    handlers:
+      - console
+      - rotating_file_handler
+    propagate: false
