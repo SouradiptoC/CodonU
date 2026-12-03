@@ -44,7 +44,6 @@ cover/
 
 # local test
 _test/
-CodonU_Logs/
 
 # Sphinx documentation
 docs/_build/

@@ -19,7 +19,6 @@ handlers:
     class: logging.handlers.TimedRotatingFileHandler
     level: INFO
     formatter: file
-    filename: CodonU_Logs/CodonU_log
     when: midnight
     interval: 1
     backupCount: 6
