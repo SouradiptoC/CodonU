@@ -1,4 +1,4 @@
-# configuration file for the Sphinx documentation builder.
+# Configuration file for the Sphinx documentation builder.
 #
 # For the full list of built-in configuration values, see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
@@ -6,30 +6,25 @@
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-import os
-import sys
-
-sys.path.insert(0, os.path.abspath('..'))
-
 project = 'CodonU'
-copyright = '2023, Souradipto Choudhuri'
+copyright = '2026, Souradipto Choudhuri'
 author = 'Souradipto Choudhuri'
-release = '1.1.0'
+release = '1.1.2'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 
 extensions = [
     'sphinx.ext.autodoc',
-    'autoapi.extension'
+    'autoapi.extension',
 ]
 
-autoapi_file_patterns = ['*.py']
-autoapi_dirs = ['../../CodonU']
 autoapi_type = 'python'
+autoapi_file_patterns = ['*.py']
+autoapi_dirs = ['../../src/CodonU']
 
 templates_path = ['_templates']
-exclude_patterns = []
+exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output

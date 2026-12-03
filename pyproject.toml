@@ -1,22 +1,18 @@
-[build-system]
-requires = ["setuptools>=61.0"]
-build-backend = "setuptools.build_meta"
-
 [project]
 name = "CodonU"
 version = "1.1.2"
-requires-python = ">=3.11"
-readme = "README_pypi.md"
-license = { file = "LICENSE.md" }
-authors = [
-    { name = "Souradipto", email = "sourochaudhuri@gmail.com" },
-]
 description = "An integrated package for codon usage analysis"
+readme = "README_pypi.md"
+license = "MIT"
+license-files = ["LICENSE.md"]
+authors = [
+    { name = "Souradipto C", email = "sourochaudhuri@gmail.com" }
+]
+requires-python = ">=3.14"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Natural Language :: English",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Operating System :: Unix",
     "Operating System :: MacOS :: MacOS X",
@@ -29,12 +25,34 @@ classifiers = [
 keywords = ['bioinformatics', 'bioinformatics-analysis', 'bioinformatics-tool', 'codon-usage', 'codon', 'codon-bias',
     'genomic-analysis', 'genome', 'codonW', 'tAI']
 dependencies = [
-    "biopython~=1.79", "numpy~=1.24.2", "pandas~=2.1.1",
-    "matplotlib>=3.6.3", "scipy~=1.10.0",
-    "prince~=0.12.1", "gtAI~=1.0.4"
+    "biopython~=1.79",
+    "gtai~=1.0.4",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=2.3.3",
+    "prince~=0.12.1",
+    "scipy>=1.18.1",
 ]
+
+[project.scripts]
+CodonU = "CodonU:main"
+
+[tool.uv.build-backend]
+module-name = "CodonU"
 
 [project.urls]
 "Bug Tracker" = "https://github.com/SouradiptoC/codon_usage/issues"
 "Documentation" = "https://codonu.readthedocs.io/en/latest/?badge=latest"
 "Source Code" = "https://github.com/SouradiptoC/codon_usage"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+docs = [
+    "sphinx>=9.2.0",
+    "sphinx-autoapi>=3.9.0",
+    "sphinx-rtd-theme>=3.1.0",
+]
+
