@@ -1,3 +1,4 @@
+import sys
 import warnings
 from urllib.error import URLError
 
@@ -35,3 +36,4 @@ def get_gb(accession_id: str) -> SeqRecord:
         return record
     except URLError as e:
         logger.error(e)
+        sys.exit(1)

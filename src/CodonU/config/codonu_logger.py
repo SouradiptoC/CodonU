@@ -51,7 +51,7 @@ class FullStackOnErrorFilter(logging.Filter):
 
         return True
 
-def get_log_file() -> Path:
+def __get_log_file() -> Path:
     """Gets log file path"""
     log_dir = user_log_path("CodonU", appauthor=False)
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -64,7 +64,7 @@ def get_logger() -> logging.Logger:
         logging.Logger: CodonU custom logger
     """
     config_path: Path = Path(__file__).resolve().parent / "logger_config.yml"
-    log_file = get_log_file()
+    log_file = __get_log_file()
 
     with config_path.open("r", encoding='utf-8') as f:
         config = yaml.safe_load(f)

@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 
 from Bio.SeqIO import write
@@ -28,3 +29,4 @@ def write_protein_fasta(accession_id: str, file_path: Path):
                 logger.info(f"Protein file can be found at: {file_path.resolve()}")
     except Exception as e:
         logger.error(e)
+        sys.exit(1)

@@ -83,12 +83,12 @@ def is_file(_path: Path) -> bool:
     return _path.is_file()
 
 
-def is_file_writeable(path: str):
-    if is_file(path) and os.stat(path).st_size != 0:
+def is_file_writeable(_path: Path) -> bool:
+    if is_file(_path) and not is_file_empty(_path):
         flg = input(
             'Provided file not empty! Your action will result into completely changing the content of the file. Proceed [y/n]?: ')
         if flg in ['y', 'Y']:
             return True
-        raise FileNotEmptyError(path)
+        raise FileNotEmptyError(_path)
     else:
         return True

@@ -1,17 +1,25 @@
+import sys
 from collections import Counter
 from itertools import chain
-from math import nan, isnan
+from math import isnan, nan
 from statistics import mean
 from typing import Optional
-from Bio.Data.CodonTable import NCBICodonTableDNA, unambiguous_dna_by_id, unambiguous_dna_by_name, register_ncbi_table
+
+from Bio.Data.CodonTable import (NCBICodonTableDNA, register_ncbi_table,
+                                 unambiguous_dna_by_id,
+                                 unambiguous_dna_by_name)
 from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
-from Bio.SeqUtils import seq3, GC123
+from Bio.SeqUtils import GC123, seq3
 from Bio.SeqUtils.ProtParam import ProteinAnalysis
 from scipy.stats import gmean
-from CodonU.cua_warnings import NoSynonymousCodonWarning, MissingCodonWarning
-from CodonU.cua_errors import NoProteinError, CodonTableExistsError, BadSequenceError, NucleotideError
 
+from ..config.codonu_logger import get_logger
+from ..cua_errors import (BadSequenceError, CodonTableExistsError,
+                          NoProteinError, NucleotideError)
+from ..cua_warnings import MissingCodonWarning, NoSynonymousCodonWarning
+
+logger = get_logger()
 
 def is_not_bad_seq(seq: Seq | str, code: int, _type: str) -> bool:
     """
@@ -135,9 +143,15 @@ def filter_reference(records, min_len_threshold: int, _type: str) -> list[SeqRec
     :param _type: Type of sequence, i.e. 'nuc' or 'aa
     :return: The list of usable sequences
     """
-    filtered_lst = [record for record in records if
-                    len(record.seq) >= min_len_threshold and is_not_bad_seq(record, 2, _type)]
-    return filtered_lst
+    try:
+        logger.debug('Inside FILTER REFERENCE internal computation')
+        filtered_lst = [record for record in records if
+                        len(record.seq) >= min_len_threshold and is_not_bad_seq(record, 2, _type)]
+        return filtered_lst
+    except Exception as e:
+        logger.error(e)
+        sys.exit(1)
+        
 
 
 def reverse_table(codon_table: NCBICodonTableDNA) -> dict[str, list[str]]:
@@ -148,6 +162,7 @@ def reverse_table(codon_table: NCBICodonTableDNA) -> dict[str, list[str]]:
     :param codon_table: The codon table
     :return: The dict having protein as key
     """
+    logger.debug('Inside REVERSE TABLE internal computation')
     codon_dict = codon_table.forward_table
     reverse_table_dict = dict()
     for codon, aa in codon_dict.items():
@@ -164,6 +179,7 @@ def syn_codons(codon_table: NCBICodonTableDNA) -> dict[str, list[str]]:
     :param codon_table: The codon table
     :return: The dict having individual codons as keys
     """
+    logger.debug('Inside SYN CODONS internal comp')
     rev_table = reverse_table(codon_table)
     return {codon: rev_table[codon_table.forward_table[codon]] for codon in codon_table.forward_table.keys()}
 
@@ -195,28 +211,33 @@ def rscu(references: list[Seq | str], genetic_code: int) -> dict[str, float]:
     :param genetic_code: Genetic table number for codon table
     :return: A dictionary containing codons and their respective RSCU values
     """
-    sequences = ((sequence[i:i + 3].upper() for i in range(0, len(sequence), 3)) for sequence in references if
-                 is_not_bad_seq(sequence, 1, 'nuc'))
-    codons = chain.from_iterable(sequences)  # flat list for Counter
-    counts = dict(Counter(codons))  # Counters can not handle float values, hence dict
+    try:
+        logger.debug('Inside RSCU internal computation')
+        sequences = ((sequence[i:i + 3].upper() for i in range(0, len(sequence), 3)) for sequence in references if
+                    is_not_bad_seq(sequence, 1, 'nuc'))
+        codons = chain.from_iterable(sequences)  # flat list for Counter
+        counts = dict(Counter(codons))  # Counters can not handle float values, hence dict
 
-    # "Note that if a certain codon is never used in the reference set then the CAI for any other gene in which that
-    # codon appears becomes zero. To overcome this problem
-    # we assign a value of 0.5 to any X_{ij} that would otherwise be zero." Sharp and Li (1987) [pp. 1285]
+        # "Note that if a certain codon is never used in the reference set then the CAI for any other gene in which that
+        # codon appears becomes zero. To overcome this problem
+        # we assign a value of 0.5 to any X_{ij} that would otherwise be zero." Sharp and Li (1987) [pp. 1285]
 
-    for codon in unambiguous_dna_by_id[genetic_code].forward_table:
-        if codon not in counts.keys():
-            counts[codon] = 0.5
+        for codon in unambiguous_dna_by_id[genetic_code].forward_table:
+            if codon not in counts.keys():
+                counts[codon] = 0.5
 
-    _syn_codons = syn_codons(unambiguous_dna_by_id[genetic_code])
+        _syn_codons = syn_codons(unambiguous_dna_by_id[genetic_code])
 
-    rscu_dict = dict()
-    for codon in unambiguous_dna_by_id[genetic_code].forward_table:
-        rscu_dict[codon] = counts[codon] / (
-                (len(_syn_codons[codon]) ** -1) * (sum((counts[_codon] for _codon in _syn_codons[codon])))
-        )
+        rscu_dict = dict()
+        for codon in unambiguous_dna_by_id[genetic_code].forward_table:
+            rscu_dict[codon] = counts[codon] / (
+                    (len(_syn_codons[codon]) ** -1) * (sum((counts[_codon] for _codon in _syn_codons[codon])))
+            )
 
-    return rscu_dict
+        return rscu_dict
+    except Exception as e:
+        logger.error(e)
+        sys.exit(1)
 
 
 def weights_for_cai(references: list[Seq | str], genetic_code: int) -> dict[str, float]:
@@ -227,6 +248,7 @@ def weights_for_cai(references: list[Seq | str], genetic_code: int) -> dict[str,
     :param genetic_code: Genetic table number for codon table
     :return: A dictionary containing codons and their respective weights
     """
+    logger.debug('Inside WEIGHTS FOR CAI function')
     rscu_dict = rscu(references, genetic_code)
     _syn_codons = syn_codons(unambiguous_dna_by_id[genetic_code])
 
@@ -246,17 +268,22 @@ def cai(nuc_seq: Seq | str, references: list[Seq | str], genetic_code: int) -> f
     :param genetic_code: Genetic table number for codon table
     :return: The CAI value for given sequence
     """
-    sequences = [nuc_seq[i: i + 3].upper() for i in range(0, len(nuc_seq), 3) if is_not_bad_seq(nuc_seq, 1, 'nuc')]
-    weights_dict = weights_for_cai(references, genetic_code)
-    seq_weights = list()
-    non_syn_codons = [codon for codon in syn_codons(unambiguous_dna_by_id[genetic_code]).keys() if
-                      len(syn_codons(unambiguous_dna_by_id[genetic_code])[codon]) == 1]
+    try:
+        logger.debug('Inside CAI internal computation')
+        sequences = [nuc_seq[i: i + 3].upper() for i in range(0, len(nuc_seq), 3) if is_not_bad_seq(nuc_seq, 1, 'nuc')]
+        weights_dict = weights_for_cai(references, genetic_code)
+        seq_weights = list()
+        non_syn_codons = [codon for codon in syn_codons(unambiguous_dna_by_id[genetic_code]).keys() if
+                        len(syn_codons(unambiguous_dna_by_id[genetic_code])[codon]) == 1]
 
-    for codon in sequences:
-        if codon not in non_syn_codons:
-            seq_weights.append(weights_dict[codon])
+        for codon in sequences:
+            if codon not in non_syn_codons:
+                seq_weights.append(weights_dict[codon])
 
-    return float(gmean(seq_weights))
+        return float(gmean(seq_weights))
+    except Exception as e:
+        logger.error(e)
+        sys.exit(1)
 
 
 def cbi(prot_seq: Seq | str, references: list[Seq | str], genetic_code: int) -> tuple[float, str]:
@@ -270,34 +297,38 @@ def cbi(prot_seq: Seq | str, references: list[Seq | str], genetic_code: int) -> 
     :raises NoSynonymousCodonWarning: When there is no synonymous codons
     :raises MissingCodonWarning: When no codons translate to provided Amino acid
     """
-    sequences = ((sequence[i:i + 3].upper() for i in range(0, len(sequence), 3)) for sequence in references if
-                 is_not_bad_seq(sequence, 1, 'nuc'))
-    codons = chain.from_iterable(sequences)
-    counts = Counter(codons)
-    syn_codon_dict = reverse_table(unambiguous_dna_by_id[genetic_code])
-    sf_val_dict = sf_vals(unambiguous_dna_by_id[genetic_code])
-    cbi_val, opt_codon = nan, None
-    for num, aa_lst in sf_val_dict.items():
-        if num == 1:
-            opt_codon = syn_codon_dict[prot_seq][0]
-            warn = NoSynonymousCodonWarning(seq3(prot_seq))
-            warn.warn()
-            break
-        if prot_seq in aa_lst:
-            codon_lst = syn_codon_dict[prot_seq]
-            count_lst = [counts[codon] for codon in codon_lst]
-            tot_count = sum(count_lst)
-            ran_count = tot_count / num
-            opt_count = max(count_lst)
-            try:
-                cbi_val = (opt_count - ran_count) / (tot_count - ran_count)
-                opt_codon = codon_lst[count_lst.index(max(count_lst))]
-            except ZeroDivisionError:
-                warn = MissingCodonWarning(seq3(prot_seq))
+    try:
+        sequences = ((sequence[i:i + 3].upper() for i in range(0, len(sequence), 3)) for sequence in references if
+                    is_not_bad_seq(sequence, 1, 'nuc'))
+        codons = chain.from_iterable(sequences)
+        counts = Counter(codons)
+        syn_codon_dict = reverse_table(unambiguous_dna_by_id[genetic_code])
+        sf_val_dict = sf_vals(unambiguous_dna_by_id[genetic_code])
+        cbi_val, opt_codon = nan, None
+        for num, aa_lst in sf_val_dict.items():
+            if num == 1:
+                opt_codon = syn_codon_dict[prot_seq][0]
+                warn = NoSynonymousCodonWarning(seq3(prot_seq))
                 warn.warn()
-            break
+                break
+            if prot_seq in aa_lst:
+                codon_lst = syn_codon_dict[prot_seq]
+                count_lst = [counts[codon] for codon in codon_lst]
+                tot_count = sum(count_lst)
+                ran_count = tot_count / num
+                opt_count = max(count_lst)
+                try:
+                    cbi_val = (opt_count - ran_count) / (tot_count - ran_count)
+                    opt_codon = codon_lst[count_lst.index(max(count_lst))]
+                except ZeroDivisionError:
+                    warn = MissingCodonWarning(seq3(prot_seq))
+                    warn.warn()
+                break
 
-    return cbi_val, opt_codon
+        return cbi_val, opt_codon
+    except Exception as e:
+        logger.error(e)
+        sys.exit(1)
 
 
 def enc(references: list[Seq | str], genetic_code: int) -> float:
